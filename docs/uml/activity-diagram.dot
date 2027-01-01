@@ -1,0 +1,8 @@
+digraph Activity { label="Activity diagram: Edit Task (US9)"; labelloc=t; node [shape=box, style=rounded, fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10];
+start [shape=circle, style=filled, fillcolor=black, label="", width=0.25]; end [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2];
+d1 [shape=diamond, style="", label="logged in?"]; d2 [shape=diamond, style="", label="own task found?"]; d3 [shape=diamond, style="", label="incomplete?"]; d4 [shape=diamond, style="", label="all new values valid?"];
+enter [label="Enter task ID"]; values [label="Enter new values\n(Enter = keep, - = remove date)"]; apply [label="Apply all changes to a copy"]; save [shape=diamond, style="", label="save succeeded?"]; r5 [label="Show data access error
+(stored data unchanged)"]; ok [label="Show Task updated"];
+r1 [label="Show Please log in first"]; r2 [label="Show Not found"]; r3 [label="Show not editable"]; r4 [label="Show validation error\n(nothing changed)"];
+start -> enter -> d1; d1 -> d2 [label="yes"]; d2 -> d3 [label="yes"]; d3 -> values [label="yes"]; values -> d4; d4 -> apply [label="yes"]; apply -> save; save -> ok [label="yes"]; save -> r5 [label="no"]; ok -> end; r5 -> end;
+d1 -> r1 [label="no"]; d2 -> r2 [label="no"]; d3 -> r3 [label="no"]; d4 -> r4 [label="no"]; r1 -> end; r2 -> end; r3 -> end; r4 -> end; }

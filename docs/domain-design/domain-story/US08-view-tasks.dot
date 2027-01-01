@@ -1,0 +1,77 @@
+digraph "US08_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US08 View Tasks in a List - M: Tasks displayed";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Tasks Request (list ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="Tasks"];
+  S -> o4 [label="3. reads"];
+  o5 [shape=note, label="Todo List"];
+  o4 -> o5 [label="from"];
+  o6 [shape=note, label="Task Table (ID, title, priority, due date, status)"];
+  S -> o6 [label="4. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: A task without a due date shows 'No due date'."];
+}
+
+digraph "US08_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US08 View Tasks in a List - A1: List is empty";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Tasks Request (list ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. locates by list ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Todo List"];
+  S -> o4 [label="3. verifies there are no tasks in"];
+  o5 [shape=note, label="Empty List Message"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Informative message. No data changes."];
+}
+
+digraph "US08_NF" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US08 View Tasks in a List - NF: list ID unknown or owned by another user";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Tasks Request (list ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="View Tasks Request (list ID)"];
+  S -> o2 [label="2. finds no owned list for"];
+  o3 [shape=note, label="Not Found Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Same response for unknown and foreign IDs."];
+}
+
+digraph "US08_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US08 View Tasks in a List - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Tasks Request (list ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="View Tasks Request (list ID)"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}

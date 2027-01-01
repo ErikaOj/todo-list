@@ -1,0 +1,33 @@
+digraph "US03_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US03 Logout - M: Successful logout";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Logout Request"];
+  H -> o1 [label="1. sends"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Authenticated Session"];
+  S -> o2 [label="2. ends"];
+  o3 [shape=note, label="Logout Confirmation"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Person is a guest; US4-US12 need a new login."];
+}
+
+digraph "US03_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US03 Logout - A1: Operation attempted after logout";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="US4-US12 Request"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="US4-US12 Request"];
+  S -> o2 [label="2. finds no session for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Logged out\nOutcome: Rejected. No data changes."];
+}

@@ -1,0 +1,54 @@
+digraph "US05_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US05 View Lists - M: Lists displayed";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Lists Request"];
+  H -> o1 [label="1. sends"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="User's Own Lists"];
+  S -> o2 [label="2. selects"];
+  o3 [shape=note, label="Incomplete Tasks"];
+  S -> o3 [label="3. counts"];
+  o4 [shape=note, label="User's Own Lists"];
+  o3 -> o4 [label="in each of"];
+  o5 [shape=note, label="List Overview (ID, name, remaining count)"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Every owned list is shown, including those with count 0."];
+}
+
+digraph "US05_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US05 View Lists - A1: User has no lists";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Lists Request"];
+  H -> o1 [label="1. sends"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="User's Own Lists"];
+  S -> o2 [label="2. finds nothing in"];
+  o3 [shape=note, label="No Lists Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Informative message."];
+}
+
+digraph "US05_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US05 View Lists - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="View Lists Request"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="View Lists Request"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}

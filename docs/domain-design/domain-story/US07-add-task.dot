@@ -1,0 +1,177 @@
+digraph "US07_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - M: Task added with a valid due date";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="Task Title, Priority"];
+  S -> o4 [label="3. validates"];
+  o5 [shape=note, label="Due Date"];
+  S -> o5 [label="4. validates (real date, not before today)"];
+  o6 [shape=note, label="Task"];
+  S -> o6 [label="5. creates INCOMPLETE"];
+  o7 [shape=note, label="Due Date"];
+  o6 -> o7 [label="with"];
+  o8 [shape=note, label="Task"];
+  S -> o8 [label="6. adds"];
+  o9 [shape=note, label="Todo List"];
+  o8 -> o9 [label="to"];
+  o10 [shape=note, label="Task Added Message (task ID)"];
+  S -> o10 [label="7. shows"];
+  o10 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: INCOMPLETE task with a due date and a globally unique task ID."];
+}
+
+digraph "US07_M2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - M2: Task added without a due date";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form without due date"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="Task Title, Priority"];
+  S -> o4 [label="3. validates"];
+  o5 [shape=note, label="Task"];
+  S -> o5 [label="4. creates INCOMPLETE"];
+  o6 [shape=note, label="Due Date"];
+  o5 -> o6 [label="without"];
+  o7 [shape=note, label="Task"];
+  S -> o7 [label="5. adds"];
+  o8 [shape=note, label="Todo List"];
+  o7 -> o8 [label="to"];
+  o9 [shape=note, label="Task Added Message (task ID)"];
+  S -> o9 [label="6. shows"];
+  o9 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: INCOMPLETE task with no due date and a globally unique task ID."];
+}
+
+digraph "US07_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - A1: Title empty or longer than 80 characters";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  S -> o4 [label="3. rejects a value in"];
+  o5 [shape=note, label="Title Error"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US07_A2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - A2: Priority not LOW, MEDIUM or HIGH";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  S -> o4 [label="3. rejects a value in"];
+  o5 [shape=note, label="Priority Error"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US07_A3" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - A3: Due date is not a valid Gregorian date";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  S -> o4 [label="3. rejects a value in"];
+  o5 [shape=note, label="Invalid Date Error"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US07_A4" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - A4: Due date is before today";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Todo List"];
+  S -> o2 [label="2. finds owned"];
+  o3 [shape=note, label="List ID"];
+  o2 -> o3 [label="by"];
+  o4 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  S -> o4 [label="3. rejects a value in"];
+  o5 [shape=note, label="Past Date Error"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US07_NF" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - NF: list ID unknown or owned by another user";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  S -> o2 [label="2. finds no owned list for"];
+  o3 [shape=note, label="Not Found Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Same response for unknown and foreign IDs."];
+}
+
+digraph "US07_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US07 Add Task - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="New Task Form (list ID, title, priority, optional due date)"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}
