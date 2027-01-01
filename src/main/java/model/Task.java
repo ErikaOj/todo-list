@@ -18,6 +18,12 @@ public final class Task {
         this.dueDate = dueDate;
     }
 
+    Task copy() {
+        Task copy = new Task(id, title, priority, dueDate);
+        copy.status = status;
+        return copy;
+    }
+
     static Task create(TaskId id, TaskTitle title, Priority priority, Optional<DueDate> dueDate, LocalDate today) {
         dueDate.ifPresent(date -> requireNotPast(date, today));
         return new Task(id, title, priority, dueDate.orElse(null));
