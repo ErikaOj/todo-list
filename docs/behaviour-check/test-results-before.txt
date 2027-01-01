@@ -1,0 +1,17 @@
+PASS US1 registration validation and duplicates
+PASS US1 salted hashes, no plaintext
+PASS US2 login success and failure
+PASS US3 every US4-US12 operation needs authentication after logout
+PASS US4/US5 list names and counts
+PASS ownership and unknown IDs
+PASS US6 only an empty list can be deleted
+PASS US7 task validation and unique IDs
+PASS US9 atomic editing
+PASS US10 status changes
+PASS US11 deletion confirmation through the CLI
+PASS US12 overdue filtering and sorting
+PASS CLI survives bad input and end of input
+PASS US8 view tasks: all fields, no due date, empty list
+PASS US11 deletion in both statuses
+PASS rejected operations leave data unchanged
+16 passed, 0 failed

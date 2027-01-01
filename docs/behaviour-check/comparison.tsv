@@ -1,0 +1,13 @@
+Story	Success path	Failure paths	CLI output	Tests
+US1	account created, name trimmed	blank name, short or empty password, taken name	identical	before pass, after pass
+US2	login with trimmed name	wrong password, unknown user	identical	before pass, after pass
+US3	logout, later login	user command refused after logout	identical	before pass, after pass
+US4	list created	blank, 41 characters, duplicate	identical	before pass, after pass
+US5	ID, name, unfinished count	no lists message	identical	before pass, after pass
+US6	empty list deleted	list with tasks, unknown ID	identical	before pass, after pass
+US7	with and without due date	unknown/non-numeric list, title, priority, invalid date, past date	identical	before pass, after pass
+US8	all fields, no due date text	empty list, unknown ID	identical	before pass, after pass
+US9	edit fields, remove date	unknown ID, one invalid value, completed task	identical	before pass, after pass
+US10	complete and reopen, counts updated	same status, unknown ID, bad choice	identical	before pass, after pass
+US11	delete unfinished and completed	cancel, unknown ID	identical	before pass, after pass
+US12	sorted by date then ID (MovableClock)	nothing overdue; completed, undated, due-today excluded	identical	before pass, after pass
