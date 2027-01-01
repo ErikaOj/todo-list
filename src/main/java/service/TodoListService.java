@@ -3,40 +3,33 @@ package service;
 import java.util.List;
 import model.*;
 import model.DomainException.*;
+import repository.TodoListRepository;
 
 public final class TodoListService {
-    private final InMemoryStore store;
-    private final AuthService auth;
+    private final TodoListRepository repository;
+    private final OwnedLists owned;
 
-    public TodoListService(InMemoryStore store, AuthService auth) {
-        this.store = store;
-        this.auth = auth;
+    public TodoListService(TodoListRepository repository, OwnedLists owned) {
+        this.repository = repository;
+        this.owned = owned;
     }
 
     public long createList(String rawName) {
-        UserId owner = auth.requireUserId();
+        UserId owner = owned.ownerId();
         ListName name = ListName.of(rawName);
-        if (ownLists().stream().anyMatch(l -> l.name().equals(name))) throw new DuplicateListNameException();
-        TodoList list = TodoList.create(store.nextListId(), owner, name);
-        store.lists.put(list.id(), list);
+        if (owned.all().stream().anyMatch(l -> l.name().equals(name))) throw new DuplicateListNameException();
+        TodoList list = TodoList.create(repository.nextListId(), owner, name);
+        repository.save(list);
         return list.id().value();
     }
 
-    public List<ListSummary> viewLists() { return ownLists().stream().map(ListSummary::from).toList(); }
+    public List<ListSummary> viewLists() { return owned.all().stream().map(ListSummary::from).toList(); }
 
     public void deleteList(long listId) {
         TodoList list = requireOwnedList(listId);
         list.ensureDeletable();
-        store.lists.remove(list.id());
+        repository.delete(list.id());
     }
 
-    public TodoList requireOwnedList(long listId) {
-        return ownLists().stream().filter(l -> l.id().value() == listId).findFirst()
-                .orElseThrow(NotFoundException::new);
-    }
-
-    List<TodoList> ownLists() {
-        UserId owner = auth.requireUserId();
-        return store.lists.values().stream().filter(l -> l.isOwnedBy(owner)).toList();
-    }
+    public TodoList requireOwnedList(long listId) { return owned.require(listId); }
 }
