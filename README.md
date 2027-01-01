@@ -36,3 +36,4 @@ Guest menu: register, log in, exit. User menu: 1-3 lists, 4-9 tasks, `L` logout,
 ## Documentation
 - Domain design: `docs/domain-design/README.md`
 - Architecture: `docs/architecture.md`
+- UML diagrams: `docs/uml/` (regenerate with `python3 docs/uml/build_uml.py`; needs JDK 17+, Graphviz, reportlab and pypdf)

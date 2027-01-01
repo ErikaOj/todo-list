@@ -1,0 +1,5 @@
+digraph Components { rankdir=TB; label="Component diagram"; labelloc=t; node [shape=component, fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=10, arrowhead=vee, style=dashed];
+app [label="app (composition root)"]; ui [label="ui (presentation)"]; service [label="service (application)"]; model [label="model (domain)"]; memory [label="repository: in-memory implementations"];
+ports [shape=oval, label="UserRepository\nTodoListRepository"];
+app -> ui [label="creates"]; app -> service [label="creates"]; app -> memory [label="creates"]; ui -> service [label="uses"]; ui -> model [label="displays"];
+service -> ports [label="requires"]; memory -> ports [label="provides", arrowhead=empty]; service -> model; ports -> model; memory -> model; }

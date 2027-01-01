@@ -1,0 +1,77 @@
+digraph Overview { rankdir=LR; label="Class diagram: overview (members are in the detail views)"; nodesep=0.25; ranksep=0.9; labelloc=t; fontname="Helvetica"; node [shape=plain, fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9];
+subgraph cluster_app { label="package app";
+"Main" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>Main</B></TD></TR></TABLE>>];
+}
+subgraph cluster_ui { label="package ui";
+"CommandLineInterface" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>CommandLineInterface</B></TD></TR></TABLE>>];
+"ConsoleIO" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>ConsoleIO</B></TD></TR></TABLE>>];
+"Input" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>Input</B></TD></TR></TABLE>>];
+"ListActions" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>ListActions</B></TD></TR></TABLE>>];
+"TaskActions" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>TaskActions</B></TD></TR></TABLE>>];
+}
+subgraph cluster_service { label="package service";
+"AuthService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>AuthService</B></TD></TR></TABLE>>];
+"DueDateInput" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2">&#171;record&#187;<BR/><B>DueDateInput</B></TD></TR></TABLE>>];
+"OwnedLists" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>OwnedLists</B></TD></TR></TABLE>>];
+"Pbkdf2PasswordHasher" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>Pbkdf2PasswordHasher</B></TD></TR></TABLE>>];
+"Session" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>Session</B></TD></TR></TABLE>>];
+"TaskService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>TaskService</B></TD></TR></TABLE>>];
+"TodoListService" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>TodoListService</B></TD></TR></TABLE>>];
+}
+subgraph cluster_repository { label="package repository";
+"InMemoryTodoListRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>InMemoryTodoListRepository</B></TD></TR></TABLE>>];
+"InMemoryUserRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>InMemoryUserRepository</B></TD></TR></TABLE>>];
+"TodoListRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2">&#171;interface&#187;<BR/><B>TodoListRepository</B></TD></TR></TABLE>>];
+"UserRepository" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2">&#171;interface&#187;<BR/><B>UserRepository</B></TD></TR></TABLE>>];
+}
+subgraph cluster_model { label="package model";
+"PasswordHasher" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2">&#171;interface&#187;<BR/><B>PasswordHasher</B></TD></TR></TABLE>>];
+"Task" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>Task</B></TD></TR></TABLE>>];
+"TodoList" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>TodoList</B></TD></TR></TABLE>>];
+"User" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0"><TR><TD BGCOLOR="#f2f2f2"><B>User</B></TD></TR></TABLE>>];
+}
+"User" -> "TodoList" [arrowhead=vee, penwidth=1.6, label="owns (TodoList.ownerId)", taillabel="1", headlabel="0..*"];
+"TodoList" -> "Task" [dir=back, arrowtail=diamond, label="tasks", taillabel="1", headlabel="0..*"];
+"InMemoryTodoListRepository" -> "TodoListRepository" [style=dashed, arrowhead=empty];
+"InMemoryTodoListRepository" -> "TodoList" [arrowhead=vee, color="#777777", label="lists", headlabel="0..*"];
+"InMemoryUserRepository" -> "UserRepository" [style=dashed, arrowhead=empty];
+"InMemoryUserRepository" -> "User" [arrowhead=vee, color="#777777", label="users", headlabel="0..*"];
+"AuthService" -> "UserRepository" [arrowhead=vee, color="#777777", label="users", headlabel="1"];
+"AuthService" -> "PasswordHasher" [arrowhead=vee, color="#777777", label="hasher", headlabel="1"];
+"AuthService" -> "Session" [arrowhead=vee, color="#777777", label="session", headlabel="1"];
+"OwnedLists" -> "TodoListRepository" [arrowhead=vee, color="#777777", label="repository", headlabel="1"];
+"OwnedLists" -> "Session" [arrowhead=vee, color="#777777", label="session", headlabel="1"];
+"Pbkdf2PasswordHasher" -> "PasswordHasher" [style=dashed, arrowhead=empty];
+"Session" -> "User" [arrowhead=vee, color="#777777", label="currentUser", headlabel="0..1"];
+"TaskService" -> "TodoListRepository" [arrowhead=vee, color="#777777", label="repository", headlabel="1"];
+"TaskService" -> "OwnedLists" [arrowhead=vee, color="#777777", label="owned", headlabel="1"];
+"TodoListService" -> "TodoListRepository" [arrowhead=vee, color="#777777", label="repository", headlabel="1"];
+"TodoListService" -> "OwnedLists" [arrowhead=vee, color="#777777", label="owned", headlabel="1"];
+"CommandLineInterface" -> "ConsoleIO" [arrowhead=vee, color="#777777", label="io", headlabel="1"];
+"CommandLineInterface" -> "AuthService" [arrowhead=vee, color="#777777", label="auth", headlabel="1"];
+"ListActions" -> "ConsoleIO" [arrowhead=vee, color="#777777", label="io", headlabel="1"];
+"ListActions" -> "TodoListService" [arrowhead=vee, color="#777777", label="lists", headlabel="1"];
+"TaskActions" -> "ConsoleIO" [arrowhead=vee, color="#777777", label="io", headlabel="1"];
+"TaskActions" -> "TodoListService" [arrowhead=vee, color="#777777", label="lists", headlabel="1"];
+"TaskActions" -> "TaskService" [arrowhead=vee, color="#777777", label="tasks", headlabel="1"];
+"TodoListRepository" -> "TodoList" [style=dotted, arrowhead=vee, color="#999999"];
+"UserRepository" -> "User" [style=dotted, arrowhead=vee, color="#999999"];
+"OwnedLists" -> "TodoList" [style=dotted, arrowhead=vee, color="#999999"];
+"TaskService" -> "DueDateInput" [style=dotted, arrowhead=vee, color="#999999"];
+"TaskService" -> "Task" [style=dotted, arrowhead=vee, color="#999999"];
+"TodoListService" -> "TodoList" [style=dotted, arrowhead=vee, color="#999999"];
+"CommandLineInterface" -> "TaskService" [style=dotted, arrowhead=vee, color="#999999"];
+"CommandLineInterface" -> "TodoListService" [style=dotted, arrowhead=vee, color="#999999"];
+"Input" -> "ConsoleIO" [style=dotted, arrowhead=vee, color="#999999"];
+"TaskActions" -> "Task" [style=dotted, arrowhead=vee, color="#999999"];
+"Main" -> "CommandLineInterface" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "ConsoleIO" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "AuthService" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "TodoListService" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "TaskService" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "Session" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "OwnedLists" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "Pbkdf2PasswordHasher" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "InMemoryUserRepository" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+"Main" -> "InMemoryTodoListRepository" [style=dotted, arrowhead=vee, color="#999999", label="creates"];
+}
