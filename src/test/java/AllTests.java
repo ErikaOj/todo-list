@@ -3,6 +3,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.*;
 import java.util.*;
 import model.*;
+import repository.*;
 import model.DomainException.*;
 import service.*;
 import ui.*;
@@ -17,10 +18,12 @@ public class AllTests {
 
     static final class App {
         final MovableClock clock = new MovableClock();
-        final InMemoryStore store = new InMemoryStore();
-        final AuthService auth = new AuthService(store, new Pbkdf2PasswordHasher(1000));
-        final TodoListService lists = new TodoListService(store, auth);
-        final TaskService tasks = new TaskService(store, lists, clock);
+        final TodoListRepository todoLists = new InMemoryTodoListRepository();
+        final Session session = new Session();
+        final OwnedLists owned = new OwnedLists(todoLists, session);
+        final AuthService auth = new AuthService(new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1000), session);
+        final TodoListService lists = new TodoListService(todoLists, owned);
+        final TaskService tasks = new TaskService(todoLists, owned, clock);
 
         void user(String name) {
             if (auth.isLoggedIn()) auth.logout();
@@ -35,6 +38,26 @@ public class AllTests {
             new CommandLineInterface(io, auth, lists, tasks).run();
             return bytes.toString(StandardCharsets.UTF_8);
         }
+    }
+
+    static final class FlakyLists implements TodoListRepository {
+        final TodoListRepository real = new InMemoryTodoListRepository();
+        boolean readFails, writeFails;
+        private void fail(boolean now) { if (now) throw new DataAccessException("down", null); }
+        public ListId nextListId() { return real.nextListId(); }
+        public TaskId nextTaskId() { return real.nextTaskId(); }
+        public List<TodoList> findByOwner(UserId owner) { fail(readFails); return real.findByOwner(owner); }
+        public void save(TodoList list) { fail(writeFails); real.save(list); }
+        public void delete(ListId id) { fail(writeFails); real.delete(id); }
+    }
+
+    static void failsToAccess(Runnable action) {
+        try {
+            action.run();
+        } catch (DataAccessException e) {
+            return;
+        }
+        throw new AssertionError("expected DataAccessException");
     }
 
     static char[] pw() { return "password1".toCharArray(); }
@@ -227,6 +250,21 @@ public class AllTests {
             check(out.contains("You have no lists.") && out.contains("Not found.") && out.endsWith("Goodbye." + System.lineSeparator()));
         });
 
+        test("repository failure differs from an empty result", () -> {
+            UserRepository broken = new UserRepository() {
+                public UserId nextId() { return new UserId(1); }
+                public Optional<User> findByUsername(Username name) { throw new DataAccessException("down", null); }
+                public void save(User user) { }
+            };
+            Session session = new Session();
+            AuthService auth = new AuthService(broken, new Pbkdf2PasswordHasher(1000), session);
+            App a = new App();
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            ConsoleIO io = new ConsoleIO(new BufferedReader(new StringReader("2\nali\npassword1\n0")), new PrintStream(bytes), null);
+            new CommandLineInterface(io, auth, a.lists, a.tasks).run();
+            check(bytes.toString().contains("Data could not be accessed") && !bytes.toString().contains("Invalid username"));
+        });
+
         test("US8 view tasks: all fields, no due date, empty list", () -> {
             App a = new App();
             a.user("ali");
@@ -265,6 +303,41 @@ public class AllTests {
             rejects(ValidationException.class, () -> a.tasks.editTask(id, Optional.of("n"), Optional.of("?"), DueDateInput.remove()));
             rejects(NotFoundException.class, () -> a.tasks.deleteTask(99));
             check(a.cli("2", "5", "1").equals(before));
+        });
+
+        test("repository: empty result differs from read failure", () -> {
+            FlakyLists repo = new FlakyLists();
+            Session session = new Session();
+            AuthService auth = new AuthService(new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1000), session);
+            auth.register("ali", pw());
+            auth.login("ali", pw());
+            TodoListService lists = new TodoListService(repo, new OwnedLists(repo, session));
+            check(lists.viewLists().isEmpty());
+            repo.readFails = true;
+            failsToAccess(lists::viewLists);
+        });
+        test("repository: failed save or delete leaves data unchanged", () -> {
+            FlakyLists repo = new FlakyLists();
+            Session session = new Session();
+            AuthService auth = new AuthService(new InMemoryUserRepository(), new Pbkdf2PasswordHasher(1000), session);
+            auth.register("ali", pw());
+            auth.login("ali", pw());
+            OwnedLists owned = new OwnedLists(repo, session);
+            TodoListService lists = new TodoListService(repo, owned);
+            TaskService tasks = new TaskService(repo, owned, new MovableClock());
+            long list = lists.createList("Work"), empty = lists.createList("Empty");
+            long id = tasks.addTask(list, "old", "LOW", "2027-01-20");
+            repo.writeFails = true;
+            failsToAccess(() -> tasks.editTask(id, Optional.of("new"), Optional.of("HIGH"), DueDateInput.remove()));
+            failsToAccess(() -> tasks.changeStatus(id, TaskStatus.COMPLETED));
+            failsToAccess(() -> tasks.deleteTask(id));
+            failsToAccess(() -> tasks.addTask(list, "x", "LOW", ""));
+            failsToAccess(() -> lists.createList("Other"));
+            failsToAccess(() -> lists.deleteList(empty));
+            Task task = tasks.requireOwnedTask(id);
+            check(task.title().value().equals("old") && task.priority() == Priority.LOW
+                    && task.isIncomplete() && task.dueDate().isPresent());
+            check(tasks.viewTasks(list).size() == 1 && lists.viewLists().size() == 2);
         });
 
         System.out.println(passed + " passed, " + failed + " failed");

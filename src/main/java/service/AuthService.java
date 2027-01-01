@@ -2,14 +2,16 @@ package service;
 
 import model.*;
 import model.DomainException.*;
+import repository.UserRepository;
 
 public final class AuthService {
-    private final InMemoryStore store;
+    private final UserRepository users;
     private final PasswordHasher hasher;
-    private User currentUser;
+    private final Session session;
 
-    public AuthService(InMemoryStore store, PasswordHasher hasher) {
-        this.store = store;
+    public AuthService(UserRepository users, PasswordHasher hasher, Session session) {
+        this.users = users;
+        this.session = session;
         this.hasher = hasher;
     }
 
@@ -17,9 +19,9 @@ public final class AuthService {
         requireGuest();
         Username name = Username.of(username);
         RawPassword raw = RawPassword.of(password);
-        if (store.users.containsKey(name)) throw new UsernameTakenException();
+        if (users.findByUsername(name).isPresent()) throw new UsernameTakenException();
         PasswordHash hash = hasher.hash(raw);
-        store.users.put(name, User.register(store.nextUserId(), name, hash));
+        users.save(User.register(users.nextId(), name, hash));
     }
 
     public void login(String username, char[] password) {
@@ -27,33 +29,24 @@ public final class AuthService {
         User user;
         RawPassword raw;
         try {
-            user = store.users.get(Username.of(username));
+            user = users.findByUsername(Username.of(username)).orElse(null);
             raw = RawPassword.of(password);
         } catch (ValidationException e) {
             throw new InvalidCredentialsException();
         }
         if (user == null || !hasher.matches(raw, user.passwordHash())) throw new InvalidCredentialsException();
-        currentUser = user;
+        session.start(user);
     }
 
     public void logout() {
-        requireUserId();
-        currentUser = null;
+        session.requireUser();
+        session.end();
     }
 
-    public boolean isLoggedIn() { return currentUser != null; }
-
-    public String currentUsername() {
-        requireUserId();
-        return currentUser.username().value();
-    }
-
-    UserId requireUserId() {
-        if (currentUser == null) throw new AuthenticationRequiredException();
-        return currentUser.id();
-    }
+    public boolean isLoggedIn() { return session.isActive(); }
+    public String currentUsername() { return session.requireUser().username().value(); }
 
     private void requireGuest() {
-        if (currentUser != null) throw new ValidationException("Log out first.");
+        if (session.isActive()) throw new ValidationException("Log out first.");
     }
 }

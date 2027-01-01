@@ -21,6 +21,12 @@ public final class TodoList {
 
     public static TodoList create(ListId id, UserId ownerId, ListName name) { return new TodoList(id, ownerId, name); }
 
+    public TodoList copy() {
+        TodoList copy = new TodoList(id, ownerId, name);
+        tasks.forEach((taskId, task) -> copy.tasks.put(taskId, task.copy()));
+        return copy;
+    }
+
     public ListId id() { return id; }
     public ListName name() { return name; }
     public boolean isOwnedBy(UserId userId) { return ownerId.equals(userId); }

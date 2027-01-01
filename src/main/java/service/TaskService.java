@@ -6,20 +6,21 @@ import java.util.List;
 import java.util.Optional;
 import model.*;
 import model.DomainException.*;
+import repository.TodoListRepository;
 
 public final class TaskService {
-    private final InMemoryStore store;
-    private final TodoListService lists;
+    private final TodoListRepository repository;
+    private final OwnedLists owned;
     private final Clock clock;
 
-    public TaskService(InMemoryStore store, TodoListService lists, Clock clock) {
-        this.store = store;
-        this.lists = lists;
+    public TaskService(TodoListRepository repository, OwnedLists owned, Clock clock) {
+        this.repository = repository;
+        this.owned = owned;
         this.clock = clock;
     }
 
     public long addTask(long listId, String title, String priority, String dueDate) {
-        TodoList list = lists.requireOwnedList(listId);
+        TodoList list = owned.require(listId);
         TaskTitle taskTitle = TaskTitle.of(title);
         Priority taskPriority = Priority.parse(priority);
         Optional<DueDate> date = dueDate == null || dueDate.isBlank()
@@ -28,13 +29,15 @@ public final class TaskService {
         if (date.isPresent() && date.get().isBefore(today)) {
             throw new ValidationException("Due date cannot be before today.");
         }
-        return list.addTask(store.nextTaskId(), taskTitle, taskPriority, date, today).id().value();
+        Task task = list.addTask(repository.nextTaskId(), taskTitle, taskPriority, date, today);
+        repository.save(list);
+        return task.id().value();
     }
 
-    public List<Task> viewTasks(long listId) { return lists.requireOwnedList(listId).tasks(); }
+    public List<Task> viewTasks(long listId) { return owned.require(listId).tasks(); }
 
     public Task requireOwnedTask(long taskId) {
-        return listContaining(taskId).tasks().stream().filter(t -> t.id().value() == taskId)
+        return owned.containing(taskId).tasks().stream().filter(t -> t.id().value() == taskId)
                 .findFirst().orElseThrow(NotFoundException::new);
     }
 
@@ -52,30 +55,30 @@ public final class TaskService {
             case SET -> new DueDateChange.SetTo(DueDate.parse(dueDate.text()));
         };
         TaskChanges changes = new TaskChanges(title.map(TaskTitle::of), priority.map(Priority::parse), dateChange);
-        listContaining(taskId).editTask(task.id(), changes, today());
+        TodoList list = owned.containing(taskId);
+        list.editTask(task.id(), changes, today());
+        repository.save(list);
     }
 
     public void changeStatus(long taskId, TaskStatus target) {
         Task task = requireOwnedTask(taskId);
-        listContaining(taskId).changeTaskStatus(task.id(), target);
+        TodoList list = owned.containing(taskId);
+        list.changeTaskStatus(task.id(), target);
+        repository.save(list);
     }
 
     public void deleteTask(long taskId) {
         Task task = requireOwnedTask(taskId);
-        listContaining(taskId).removeTask(task.id());
+        TodoList list = owned.containing(taskId);
+        list.removeTask(task.id());
+        repository.save(list);
     }
 
     public List<OverdueTask> overdueTasks() {
         LocalDate today = today();
-        return lists.ownLists().stream()
+        return owned.all().stream()
                 .flatMap(list -> list.overdueTasks(today).stream().map(task -> OverdueTask.from(list, task)))
                 .sorted(OverdueTask.byDueDateThenId()).toList();
-    }
-
-    private TodoList listContaining(long taskId) {
-        return lists.ownLists().stream()
-                .filter(l -> l.tasks().stream().anyMatch(t -> t.id().value() == taskId))
-                .findFirst().orElseThrow(NotFoundException::new);
     }
 
     private LocalDate today() { return LocalDate.now(clock); }
