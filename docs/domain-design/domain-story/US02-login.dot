@@ -1,0 +1,76 @@
+digraph "US02_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US02 Login - M: Successful login";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Credentials"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Username"];
+  S -> o2 [label="2. trims"];
+  o3 [shape=note, label="Credentials"];
+  o2 -> o3 [label="from"];
+  o4 [shape=note, label="User Account"];
+  S -> o4 [label="3. looks up"];
+  o5 [shape=note, label="Username"];
+  o4 -> o5 [label="by"];
+  o6 [shape=note, label="Credentials"];
+  S -> o6 [label="4. verifies"];
+  o7 [shape=note, label="Password Hash"];
+  o6 -> o7 [label="against"];
+  o8 [shape=note, label="Authenticated Session"];
+  S -> o8 [label="5. starts"];
+  o9 [shape=note, label="Welcome Message"];
+  S -> o9 [label="6. shows"];
+  o9 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: The person is now an authenticated user."];
+}
+
+digraph "US02_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US02 Login - A1: Unknown username";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Credentials"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Username"];
+  S -> o2 [label="2. trims"];
+  o3 [shape=note, label="Credentials"];
+  o2 -> o3 [label="from"];
+  o4 [shape=note, label="Username"];
+  S -> o4 [label="3. finds no account for"];
+  o5 [shape=note, label="Invalid Credentials Error"];
+  S -> o5 [label="4. shows"];
+  o5 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: Person remains a guest."];
+}
+
+digraph "US02_A2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US02 Login - A2: Wrong password";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Credentials"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Username"];
+  S -> o2 [label="2. trims"];
+  o3 [shape=note, label="Credentials"];
+  o2 -> o3 [label="from"];
+  o4 [shape=note, label="User Account"];
+  S -> o4 [label="3. looks up"];
+  o5 [shape=note, label="Username"];
+  o4 -> o5 [label="by"];
+  o6 [shape=note, label="Credentials"];
+  S -> o6 [label="4. fails to verify"];
+  o7 [shape=note, label="Password Hash"];
+  o6 -> o7 [label="against"];
+  o8 [shape=note, label="Invalid Credentials Error"];
+  S -> o8 [label="5. shows"];
+  o8 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: Person remains a guest. Same message as A1."];
+}

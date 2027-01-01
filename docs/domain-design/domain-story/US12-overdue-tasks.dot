@@ -1,0 +1,56 @@
+digraph "US12_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US12 View Overdue Tasks - M: Overdue tasks displayed";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Overdue Tasks Request"];
+  H -> o1 [label="1. sends"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="User's Own Lists"];
+  S -> o2 [label="2. selects"];
+  o3 [shape=note, label="Tasks"];
+  S -> o3 [label="3. selects INCOMPLETE, due before today"];
+  o4 [shape=note, label="User's Own Lists"];
+  o3 -> o4 [label="from"];
+  o5 [shape=note, label="Overdue Tasks"];
+  S -> o5 [label="4. sorts by due date, then task ID"];
+  o6 [shape=note, label="Overdue Report (task, list name)"];
+  S -> o6 [label="5. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Tasks due today or without a date are excluded."];
+}
+
+digraph "US12_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US12 View Overdue Tasks - A1: Nothing is overdue (assumed message)";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Overdue Tasks Request"];
+  H -> o1 [label="1. sends"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="User's Own Lists"];
+  S -> o2 [label="2. finds no match in"];
+  o3 [shape=note, label="No Overdue Tasks Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Informative message."];
+}
+
+digraph "US12_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US12 View Overdue Tasks - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Overdue Tasks Request"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Overdue Tasks Request"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}

@@ -1,0 +1,9 @@
+digraph "Legend" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  H [shape=box, style=rounded, label="«actor»\nHuman actor"];
+  S [shape=box, style=rounded, label="«actor» «system»\nSoftware system"];
+  o1 [shape=note, label="Work object"];
+  H -> o1 [label="1. activity"];
+  o1 -> S [label="preposition"];
+}

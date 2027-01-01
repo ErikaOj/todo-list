@@ -1,0 +1,108 @@
+digraph "US10_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US10 Change Task Status - M: Mark task completed";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Complete Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. changes INCOMPLETE to COMPLETED in"];
+  o5 [shape=note, label="Remaining Count"];
+  S -> o5 [label="4. derives new"];
+  o6 [shape=note, label="Todo List"];
+  o5 -> o6 [label="of"];
+  o7 [shape=note, label="Status Changed Message"];
+  S -> o7 [label="5. shows"];
+  o7 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Task is COMPLETED; the count seen in US5 reflects it."];
+}
+
+digraph "US10_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US10 Change Task Status - A1: Return task to incomplete";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Reopen Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. changes COMPLETED to INCOMPLETE in"];
+  o5 [shape=note, label="Remaining Count"];
+  S -> o5 [label="4. derives new"];
+  o6 [shape=note, label="Todo List"];
+  o5 -> o6 [label="of"];
+  o7 [shape=note, label="Status Changed Message"];
+  S -> o7 [label="5. shows"];
+  o7 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Task is INCOMPLETE; the count seen in US5 reflects it."];
+}
+
+digraph "US10_A2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US10 Change Task Status - A2: Requested status equals current status";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Status Request (task ID, target status)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Requested Status"];
+  S -> o4 [label="3. compares"];
+  o5 [shape=note, label="Task Status"];
+  o4 -> o5 [label="with"];
+  o6 [shape=note, label="Requested Status"];
+  S -> o6 [label="4. rejects equal"];
+  o7 [shape=note, label="Status Unchanged Error"];
+  S -> o7 [label="5. shows"];
+  o7 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US10_NF" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US10 Change Task Status - NF: task ID unknown or owned by another user";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Status Request (task ID, target status)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Status Request (task ID, target status)"];
+  S -> o2 [label="2. finds no owned task for"];
+  o3 [shape=note, label="Not Found Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Same response for unknown and foreign IDs."];
+}
+
+digraph "US10_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US10 Change Task Status - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Status Request (task ID, target status)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Status Request (task ID, target status)"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}
