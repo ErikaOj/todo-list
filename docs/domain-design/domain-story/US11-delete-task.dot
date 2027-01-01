@@ -1,0 +1,87 @@
+digraph "US11_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US11 Delete Task - M: Deletion confirmed (either status)";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Delete Task Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Confirmation Question"];
+  S -> o4 [label="3. asks"];
+  o4 -> H [label="to"];
+  o5 [shape=note, label="Confirmation Answer"];
+  H -> o5 [label="4. confirms"];
+  o5 -> S [label="to"];
+  o6 [shape=note, label="Task"];
+  S -> o6 [label="5. removes"];
+  o7 [shape=note, label="Todo List"];
+  o6 -> o7 [label="from"];
+  o8 [shape=note, label="Task Deleted Message"];
+  S -> o8 [label="6. shows"];
+  o8 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Task removed."];
+}
+
+digraph "US11_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US11 Delete Task - A1: User cancels";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Delete Task Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Confirmation Question"];
+  S -> o4 [label="3. asks"];
+  o4 -> H [label="to"];
+  o5 [shape=note, label="Confirmation Answer"];
+  H -> o5 [label="4. cancels"];
+  o5 -> S [label="to"];
+  o6 [shape=note, label="Deletion Cancelled Message"];
+  S -> o6 [label="5. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Task remains, unchanged."];
+}
+
+digraph "US11_NF" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US11 Delete Task - NF: task ID unknown or owned by another user";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Delete Task Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Delete Task Request (task ID)"];
+  S -> o2 [label="2. finds no owned task for"];
+  o3 [shape=note, label="Not Found Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Same response for unknown and foreign IDs."];
+}
+
+digraph "US11_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US11 Delete Task - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Delete Task Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Delete Task Request (task ID)"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}

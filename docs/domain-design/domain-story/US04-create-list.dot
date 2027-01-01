@@ -1,0 +1,77 @@
+digraph "US04_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US04 Create List - M: List created";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New List Form (name)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="List Name"];
+  S -> o2 [label="2. trims and validates"];
+  o3 [shape=note, label="List Name"];
+  S -> o3 [label="3. checks uniqueness of"];
+  o4 [shape=note, label="User's Own Lists"];
+  o3 -> o4 [label="among"];
+  o5 [shape=note, label="Todo List"];
+  S -> o5 [label="4. creates"];
+  o6 [shape=note, label="User Account"];
+  o5 -> o6 [label="owned by"];
+  o7 [shape=note, label="List Created Message"];
+  S -> o7 [label="5. shows"];
+  o7 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: New empty list. Other users may use the same name."];
+}
+
+digraph "US04_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US04 Create List - A1: Name empty or longer than 40 characters";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New List Form (name)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="New List Form (name)"];
+  S -> o2 [label="2. rejects length of name in"];
+  o3 [shape=note, label="List Name Error"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US04_A2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US04 Create List - A2: User already has this trimmed name";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New List Form (name)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="New List Form (name)"];
+  S -> o2 [label="2. finds name of"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="among"];
+  o4 [shape=note, label="Duplicate List Name Error"];
+  S -> o4 [label="3. shows"];
+  o4 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US04_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US04 Create List - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="New List Form (name)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="New List Form (name)"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}

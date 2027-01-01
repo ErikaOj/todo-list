@@ -1,0 +1,177 @@
+digraph "US09_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - M: Task edited";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. identifies INCOMPLETE status of"];
+  o5 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o5 [label="4. validates every new value in"];
+  o6 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o6 [label="5. applies all"];
+  o7 [shape=note, label="Task"];
+  o6 -> o7 [label="to"];
+  o8 [shape=note, label="Task Updated Message"];
+  S -> o8 [label="6. shows"];
+  o8 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: All supplied changes applied together. Omitted fields are kept."];
+}
+
+digraph "US09_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - A1: Remove existing due date";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Remove Due Date Request (task ID)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. identifies INCOMPLETE status of"];
+  o5 [shape=note, label="Due Date"];
+  S -> o5 [label="4. removes"];
+  o6 [shape=note, label="Task"];
+  o5 -> o6 [label="from"];
+  o7 [shape=note, label="Task Updated Message"];
+  S -> o7 [label="5. shows"];
+  o7 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Task has no due date."];
+}
+
+digraph "US09_A2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - A2: Task is completed";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. identifies COMPLETED status of"];
+  o5 [shape=note, label="Task"];
+  S -> o5 [label="4. rejects editing of"];
+  o6 [shape=note, label="Completed Task Not Editable Error"];
+  S -> o6 [label="5. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes."];
+}
+
+digraph "US09_A3" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - A3: Invalid title";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. identifies INCOMPLETE status of"];
+  o5 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o5 [label="4. rejects one value in"];
+  o6 [shape=note, label="Title Error"];
+  S -> o6 [label="5. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Valid values in the same request are NOT applied."];
+}
+
+digraph "US09_A4" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - A4: Invalid priority";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. identifies INCOMPLETE status of"];
+  o5 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o5 [label="4. rejects one value in"];
+  o6 [shape=note, label="Priority Error"];
+  S -> o6 [label="5. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Valid values in the same request are NOT applied."];
+}
+
+digraph "US09_A5" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - A5: New due date invalid or before today";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task"];
+  S -> o2 [label="2. locates by task ID"];
+  o3 [shape=note, label="User's Own Lists"];
+  o2 -> o3 [label="within"];
+  o4 [shape=note, label="Task"];
+  S -> o4 [label="3. identifies INCOMPLETE status of"];
+  o5 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o5 [label="4. rejects one value in"];
+  o6 [shape=note, label="Due Date Error"];
+  S -> o6 [label="5. shows"];
+  o6 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Valid values in the same request are NOT applied."];
+}
+
+digraph "US09_NF" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - NF: task ID unknown or owned by another user";
+  H [shape=box, style=rounded, label="«actor»\nUser"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o2 [label="2. finds no owned task for"];
+  o3 [shape=note, label="Not Found Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Authenticated user\nOutcome: Rejected. No data changes. Same response for unknown and foreign IDs."];
+}
+
+digraph "US09_G" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US09 Edit Task - G: Not authenticated";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Task Changes (task ID, new values)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Task Changes (task ID, new values)"];
+  S -> o2 [label="2. finds no authenticated identity for"];
+  o3 [shape=note, label="Authentication Required Message"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Not logged in (never logged in, or logged out)\nOutcome: Rejected. No data changes."];
+}

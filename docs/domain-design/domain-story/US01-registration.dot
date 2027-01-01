@@ -1,0 +1,81 @@
+digraph "US01_M" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US01 Registration - M: Successful registration";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Registration Form (username, password)"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Username"];
+  S -> o2 [label="2. trims and validates"];
+  o3 [shape=note, label="Username"];
+  S -> o3 [label="3. checks uniqueness of"];
+  o4 [shape=note, label="User Accounts"];
+  o3 -> o4 [label="among"];
+  o5 [shape=note, label="Password"];
+  S -> o5 [label="4. validates length of"];
+  o6 [shape=note, label="Password"];
+  S -> o6 [label="5. hashes"];
+  o7 [shape=note, label="Password Hash"];
+  o6 -> o7 [label="into"];
+  o8 [shape=note, label="User Account"];
+  S -> o8 [label="6. creates"];
+  o9 [shape=note, label="Registration Confirmation"];
+  S -> o9 [label="7. shows"];
+  o9 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: New account stored with a hash only."];
+}
+
+digraph "US01_A1" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US01 Registration - A1: Missing username or password";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Incomplete Registration Form"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Incomplete Registration Form"];
+  S -> o2 [label="2. detects missing field in"];
+  o3 [shape=note, label="Required Field Error"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: No account created. A blank username (after trimming) counts as missing."];
+}
+
+digraph "US01_A2" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US01 Registration - A2: Username already taken";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Registration Form"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Registration Form"];
+  S -> o2 [label="2. finds trimmed name of"];
+  o3 [shape=note, label="User Accounts"];
+  o2 -> o3 [label="among"];
+  o4 [shape=note, label="Username Taken Error"];
+  S -> o4 [label="3. shows"];
+  o4 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: No account created."];
+}
+
+digraph "US01_A3" {
+  rankdir=LR; labelloc="t"; fontname="Helvetica";
+  node [fontname="Helvetica"]; edge [fontname="Helvetica", fontsize=11];
+  label="US01 Registration - A3: Password shorter than 8 characters";
+  H [shape=box, style=rounded, label="«actor»\nGuest"];
+  S [shape=box, style=rounded, label="«actor» «system»\nTo-Do Application"];
+  o1 [shape=note, label="Registration Form"];
+  H -> o1 [label="1. submits"];
+  o1 -> S [label="to"];
+  o2 [shape=note, label="Registration Form"];
+  S -> o2 [label="2. rejects short password in"];
+  o3 [shape=note, label="Password Length Error"];
+  S -> o3 [label="3. shows"];
+  o3 -> H [label="to"];
+  legend [shape=box, style=dashed, label="Precondition: Guest\nOutcome: No account created."];
+}
