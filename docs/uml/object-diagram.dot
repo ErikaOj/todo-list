@@ -1,0 +1,8 @@
+digraph Objects { rankdir=LR; label="Object diagram: snapshot while user ali is logged in (today = 2027-01-10)"; labelloc=t; node [fontname="Helvetica"]; edge [fontname="Helvetica"];
+s [shape=record, label="{session : Session|currentUser = u1\l}"];
+u1 [shape=record, label="{u1 : User|id = UserId(1)\lusername = Username(ali)\lpasswordHash = PasswordHash(***)\l}"];
+l1 [shape=record, label="{work : TodoList|id = ListId(1)\lownerId = UserId(1)\lname = ListName(Work)\l}"];
+l2 [shape=record, label="{home : TodoList|id = ListId(2)\lownerId = UserId(1)\lname = ListName(Home)\l}"];
+t1 [shape=record, label="{t1 : Task|id = TaskId(1)\ltitle = TaskTitle(Report)\lpriority = HIGH\ldueDate = DueDate(2027-01-15)\lstatus = INCOMPLETE\l}"];
+t2 [shape=record, label="{t2 : Task|id = TaskId(2)\ltitle = TaskTitle(Email)\lpriority = LOW\ldueDate = null\lstatus = COMPLETED\l}"];
+s -> u1 [label="currentUser"]; u1 -> l1 [label="owns", arrowhead=none]; u1 -> l2 [label="owns", arrowhead=none]; l1 -> t1 [label="contains"]; l1 -> t2 [label="contains"]; }

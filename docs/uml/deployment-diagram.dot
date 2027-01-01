@@ -1,0 +1,5 @@
+digraph Deployment { label="Deployment diagram"; labelloc=t; compound=true; node [shape=box3d, fontname="Helvetica"]; edge [fontname="Helvetica", arrowhead=none];
+subgraph cluster_pc { label="<<device>> User computer (Windows / Linux / macOS)";
+ term [label="<<executionEnvironment>>\nTerminal"];
+ subgraph cluster_jvm { label="<<executionEnvironment>> Java Virtual Machine 17+"; app [shape=note, label="<<artifact>>\ncompiled classes (out/)\nmain class app.Main"]; mem [label="Process memory\n(all data, lost on exit)"]; } }
+term -> app [label="stdin / stdout"]; app -> mem [label="reads / writes"]; }
