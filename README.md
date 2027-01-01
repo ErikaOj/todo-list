@@ -3,7 +3,7 @@
 Individual midterm project, Software Design Principles.
 
 ## Structure
-`src/main/java`: `app` (startup), `model` (domain), `service` (operations, in-memory store, password hashing), `ui` (CLI). `src/test/java`: tests.
+`src/main/java`: `app`, `ui`, `service`, `repository`, `model`. `src/test/java`: tests.
 
 ## Requirements
 JDK 17 or newer. No external libraries. Data is kept in memory and lost on exit.
@@ -35,3 +35,4 @@ Guest menu: register, log in, exit. User menu: 1-3 lists, 4-9 tasks, `L` logout,
 
 ## Documentation
 - Domain design: `docs/domain-design/README.md`
+- Architecture: `docs/architecture.md`
